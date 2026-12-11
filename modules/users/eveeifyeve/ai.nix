@@ -13,7 +13,8 @@
         computer.enable = true;
         github.enable = true;
         modelRoles = {
-          default = "opencode-go/glm-5.3-flash:max";
+          default = "opencode-go/muse-ember-1.1-free:max";
+          glm = "opencode-go/glm-5.3-flash:max";
           open-compact = "opencode-go/muse-spark-1.3-contributor:max";
           open = "opencode-go/muse-spark-1.3-contributor:xhigh";
         };
