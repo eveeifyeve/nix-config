@@ -196,7 +196,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     stylix = {
-      url = "github:eveeifyeve/stylix/combined-pr-testing";
+      url = "github:eveeifyeve/stylix/jankborders-hm";
       inputs = {
         flake-parts.follows = "flake-parts";
         nixpkgs.follows = "nixpkgs";

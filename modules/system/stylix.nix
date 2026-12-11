@@ -5,7 +5,7 @@
   ...
 }:
 {
-  flake-file.inputs.stylix.url = "github:eveeifyeve/stylix/combined-pr-testing";
+  flake-file.inputs.stylix.url = "github:eveeifyeve/stylix/jankborders-hm";
 
   _module.args.stylix = inputs.stylix;
 
