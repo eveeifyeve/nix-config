@@ -120,7 +120,6 @@
     jj-gh = {
       url = "github:mrjones2014/jj-gh";
       inputs = {
-        flake-utils.inputs.systems.follows = "systems";
         nixpkgs.follows = "nixpkgs";
       };
     };
@@ -143,21 +142,9 @@
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nix-output-monitor = {
-      url = "github:xokdvium/nix-output-monitor/fetch-to-store-activity";
-      inputs = {
-        flake-utils.inputs.systems.follows = "systems";
-        git-hooks.follows = "git-hooks";
-        nixpkgs.follows = "nixpkgs";
-      };
-    };
     nixbsd = {
       url = "github:nix-community/nixbsd";
       inputs = {
-        cppnix.inputs = {
-          flake-compat.follows = "flake-compat";
-          flake-parts.follows = "flake-parts";
-        };
         flake-compat.follows = "flake-compat";
         nixpkgs.follows = "nixpkgs";
       };
@@ -196,7 +183,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     stylix = {
-      url = "github:eveeifyeve/stylix/jankborders-hm";
+      url = "github:eveeifyeve/stylix/herdr-app";
       inputs = {
         flake-parts.follows = "flake-parts";
         nixpkgs.follows = "nixpkgs";
@@ -206,10 +193,6 @@
     system-manager = {
       url = "github:nixos-bsd/nixbsd";
       inputs = {
-        cppnix.inputs = {
-          flake-compat.follows = "flake-compat";
-          flake-parts.follows = "flake-parts";
-        };
         flake-compat.follows = "flake-compat";
         nixpkgs.follows = "nixpkgs";
       };
