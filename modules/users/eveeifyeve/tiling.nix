@@ -39,7 +39,7 @@
           };
 
           keys = {
-            "Alt + T".exec = "ghostty";
+            "Alt + T".exec = lib.getExe pkgs.herdr-desktop;
             "Alt + Shift + F" = "toggle_fullscreen";
             "Alt + Shift + H ".move_node = "left";
             "Alt + Shift + J".move_node = "down";
@@ -69,7 +69,7 @@
 
           input.follow_mouse = 1;
           bind = [
-            "$mainMod, T, exec, ${config.programs.ghostty.package}"
+            "$mainMod, T, exec, ${lib.getExe pkgs.herdr-desktop}"
 
             "$mainMod, H, movefocus, l"
             "$mainMod, J, movefocus, d"
