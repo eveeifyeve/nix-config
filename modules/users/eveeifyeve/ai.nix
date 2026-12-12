@@ -19,5 +19,24 @@
           open = "opencode-go/muse-spark-1.3-contributor:xhigh";
         };
       };
+
+      # Hermes: OpenCode Go provider for the desktop app. Enabling the
+      # service only manages config.yaml/.env on activation here: gateway
+      # and backend stay off (their defaults), so the desktop app spawns
+      # its own backend against the managed config.
+      services.hermes-agent = {
+        enable = true;
+        settings.model = {
+          provider = "opencode-go";
+          default = "muse-spark-1.3-contributor";
+        };
+        environmentFiles = [
+          hmArgs.config.sops.templates."hermes-opencode-go-env".path
+        ];
+      };
+
+      sops.templates."hermes-opencode-go-env".content = ''
+        OPENCODE_GO_API_KEY=${hmArgs.config.sops.placeholder."opencode-go-apikey-eveeifyeve"}
+      '';
     };
 }
