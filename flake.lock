@@ -388,25 +388,6 @@
         "type": "github"
       }
     },
-    "flake-utils": {
-      "inputs": {
-        "systems": [
-          "systems"
-        ]
-      },
-      "locked": {
-        "lastModified": 1731533236,
-        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
-        "type": "github"
-      },
-      "original": {
-        "id": "flake-utils",
-        "type": "indirect"
-      }
-    },
     "fromYaml": {
       "flake": false,
       "locked": {
@@ -525,11 +506,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797023369,
-        "narHash": "sha256-1WkGVImvlAAOi3Ljhy1DVgUej9Z2vwgz7lwAQigNzkI=",
+        "lastModified": 1797249815,
+        "narHash": "sha256-FviCPqYBhw2vjoACm6HjpJNj81AvJrqrxrspn2DVd0Y=",
         "owner": "eveeifyeve",
         "repo": "home-manager",
-        "rev": "bff59c464a94d65abfc3afcda064bd75d15fddb9",
+        "rev": "96934baaffaf997560dfaf5d5e0445ad9bb6b927",
         "type": "github"
       },
       "original": {
@@ -1115,31 +1096,6 @@
         "type": "github"
       }
     },
-    "nix-output-monitor": {
-      "inputs": {
-        "flake-utils": "flake-utils",
-        "git-hooks": [
-          "git-hooks"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1788906100,
-        "narHash": "sha256-ZIkZO0xiczYXiEAySQiUNww1AHd4kV187WdubkpPxwA=",
-        "owner": "xokdvium",
-        "repo": "nix-output-monitor",
-        "rev": "0825c28af5a8576de1ea48e77336809756eadb84",
-        "type": "github"
-      },
-      "original": {
-        "owner": "xokdvium",
-        "ref": "fetch-to-store-activity",
-        "repo": "nix-output-monitor",
-        "type": "github"
-      }
-    },
     "nixbsd": {
       "inputs": {
         "flake-compat": [
@@ -1479,7 +1435,6 @@
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
         "nix-index-database": "nix-index-database",
-        "nix-output-monitor": "nix-output-monitor",
         "nixbsd": "nixbsd",
         "nixcord": "nixcord",
         "nixpkgs": "nixpkgs",
@@ -1563,16 +1518,16 @@
         "tinted-zed": "tinted-zed"
       },
       "locked": {
-        "lastModified": 1797027622,
-        "narHash": "sha256-V4PcHn7BgVFHyrg3zAypTochSPl5qONBoyHjYCBHzRo=",
+        "lastModified": 1797249897,
+        "narHash": "sha256-uj3Pyqev9GrCjHM2oV6q8IbsTQ0X9y7aSj4tmP/iCws=",
         "owner": "eveeifyeve",
         "repo": "stylix",
-        "rev": "2836b1d15d1b054be6ff930da5fd1ba3ad445858",
+        "rev": "9e5a64deb30f5663713b8b0779d863d86f0cdc98",
         "type": "github"
       },
       "original": {
         "owner": "eveeifyeve",
-        "ref": "jankborders-hm",
+        "ref": "herdr-app",
         "repo": "stylix",
         "type": "github"
       }

@@ -5,7 +5,7 @@
   ...
 }:
 {
-  flake-file.inputs.stylix.url = "github:eveeifyeve/stylix/jankborders-hm";
+  flake-file.inputs.stylix.url = "github:eveeifyeve/stylix/herdr";
 
   _module.args.stylix = inputs.stylix;
 
