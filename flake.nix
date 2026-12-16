@@ -119,9 +119,7 @@
     };
     jj-gh = {
       url = "github:mrjones2014/jj-gh";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-      };
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     nix = {
       url = "github:NixOS/nix";
@@ -183,7 +181,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     stylix = {
-      url = "github:eveeifyeve/stylix/herdr-app";
+      url = "github:eveeifyeve/stylix/herdr";
       inputs = {
         flake-parts.follows = "flake-parts";
         nixpkgs.follows = "nixpkgs";
