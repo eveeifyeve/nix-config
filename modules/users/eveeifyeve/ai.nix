@@ -109,10 +109,19 @@
         computer.enable = true;
         github.enable = true;
         modelRoles = {
-          default = "opencode-go/muse-ember-1.1-free:max";
-          glm = "opencode-go/glm-5.3-flash:max";
-          open-compact = "opencode-go/muse-spark-1.3-contributor:max";
-          open = "opencode-go/muse-spark-1.3-contributor:xhigh";
+          # Primary interactive coding, multi-file debugging, and planning (Pareto-optimal default)
+          default = "opencode-go/deepseek-v4.1-flash:high";
+          plan = "opencode-go/deepseek-v4.1-flash:high";
+
+          # Subagents and routine/mechanical/lightweight tasks (high throughput, compact reasoning)
+          task = "opencode-go/deepseek-v4.1-flash:low";
+          smol = "opencode-go/deepseek-v4.1-flash:low";
+          tiny = "opencode-go/deepseek-v4.1-flash:low";
+          commit = "opencode-go/deepseek-v4.1-flash:low";
+
+          # Hard, short-context escalations (algorithms, concurrency/type bugs, advisor/slow checks)
+          slow = "opencode-go/deepseek-v4.1-flash:max";
+          advisor = "opencode-go/deepseek-v4.1-flash:max";
         };
       };
 
@@ -134,8 +143,48 @@
         settings = {
           model = {
             provider = "opencode-go";
-            default = "muse-spark-1.3-contributor";
+            default = "deepseek-v4.1-flash";
           };
+
+          # 2. Default Reasoning Effort (Pareto-optimal default for interactive coding & planning)
+          agent = {
+            reasoning_effort = "high";
+          };
+
+          # 3. Subagents (delegate_task) — kept on low for parallel efficiency & lean context
+          delegation = {
+            provider = "opencode-go";
+            model = "deepseek-v4.1-flash";
+            reasoning_effort = "low";
+          };
+
+          # 4. Auxiliary Background Tasks — pinned to opencode-go to protect the shared quota pool
+          auxiliary = {
+            compression = {
+              provider = "opencode-go";
+              model = "deepseek-v4.1-flash";
+              reasoning_effort = "low";
+            };
+            title_generation = {
+              provider = "opencode-go";
+              model = "deepseek-v4.1-flash";
+              reasoning_effort = "none";
+            };
+            approval = {
+              provider = "opencode-go";
+              model = "deepseek-v4.1-flash";
+              reasoning_effort = "none";
+            };
+          };
+
+          # 5. Context Compression — triggers early to stay clear of the ~150k token Go relay limit
+          compression = {
+            enabled = true;
+            threshold = 0.50;
+            threshold_tokens = 110000;
+            tail_mode = "lean";
+          };
+
           # Bundled ntfy platform plugin: subscribes to NTFY_TOPIC (see the
           # hermes-ntfy-env template below). No other messaging platform.
           platforms.ntfy.enabled = true;
