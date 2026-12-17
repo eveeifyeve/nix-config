@@ -1,21 +1,26 @@
 {
-  home.gui.programs.nixcord = {
-    userPlugins = {
-      #vimMotion = "github:404-5971/vimMotion/85da8d7d756c87b91bf0e794c52785fa6f13bb61";
-    };
+  home.gui = { pkgs, ... }: {
+    programs.nixcord = {
+      userPlugins = {
+        #vimMotion = "github:404-5971/vimMotion/85da8d7d756c87b91bf0e794c52785fa6f13bb61";
+      };
 
-    config = {
-      useQuickCss = false;
-      frameless = true;
-      plugins = {
-        silentTyping = {
-          enable = true;
-          chatIcon = true;
+      discord.electron = {
+        clientMod = if pkgs.stdenv.hostPlatform.isLinux then "equibop" else "vesktop";
+        settings = {
+          useQuickCss = false;
+          frameless = true;
+          plugins = {
+            silentTyping = {
+              enable = true;
+              chatIcon = true;
+            };
+            noBlockedMessages.enable = true;
+            readAllNotificationsButton.enable = true;
+            hideMedia.enable = true;
+            volumeBooster.enable = true;
+          };
         };
-        noBlockedMessages.enable = true;
-        readAllNotificationsButton.enable = true;
-        hideMedia.enable = true;
-        volumeBooster.enable = true;
       };
     };
   };

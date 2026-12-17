@@ -1135,11 +1135,11 @@
         "treefmt-nix": "treefmt-nix_2"
       },
       "locked": {
-        "lastModified": 1797022200,
-        "narHash": "sha256-FhbAn/t0IS8Sh+rcsPIyFN7pM6/U1sdfTXZ8GSphoBE=",
+        "lastModified": 1797837911,
+        "narHash": "sha256-X7DPaUC4EMJM6JYYwk0o/x4cJctIoThzMnHqblv0Bok=",
         "owner": "kaylorben",
         "repo": "nixcord",
-        "rev": "baa2047ce096567c8f176226753680c221508481",
+        "rev": "b360bcf70d6c443ca9ce89b3f1b8b4a77cafc2e6",
         "type": "github"
       },
       "original": {
