@@ -1,27 +1,45 @@
-{
-  home.gui = { pkgs, ... }: {
-    programs.nixcord = {
-      userPlugins = {
-        #vimMotion = "github:404-5971/vimMotion/85da8d7d756c87b91bf0e794c52785fa6f13bb61";
+{ lib, ... }: {
+  home.gui =
+    { pkgs, ... }:
+    let
+      wasm = pkgs.pkgsCross.wasm32-unknown-none;
+      wasmStdenv = pkgs.stdenv.override { targetPlatform = wasm.stdenv.hostPlatform; };
+      wasmRustPlatform = pkgs.makeRustPlatform {
+        inherit (pkgs) rustc cargo;
+        stdenv = wasmStdenv;
       };
+    in
+    {
+      nixpkgs.config.allowUnfreePackages = [ "fake-mute-discord" ];
 
-      discord.electron = {
-        clientMod = if pkgs.stdenv.hostPlatform.isLinux then "equibop" else "vesktop";
-        settings = {
-          useQuickCss = false;
-          frameless = true;
-          plugins = {
-            silentTyping = {
-              enable = true;
-              chatIcon = true;
-            };
-            noBlockedMessages.enable = true;
-            readAllNotificationsButton.enable = true;
-            hideMedia.enable = true;
-            volumeBooster.enable = true;
+      programs.nixcord = {
+        discord.phoenix = {
+          clientMod = "sunbird";
+          sunbird.userPlugins = {
+            fake-mute = "${
+              wasm.callPackage ../_packages/fake-mute-discord.nix {
+                inherit (pkgs) lld;
+                wasmTools = pkgs.wasm-tools;
+                rustPlatform = wasmRustPlatform;
+              }
+            }/fake-mute.wasm";
           };
         };
+        config.plugins.sunbird =
+          lib.genAttrs
+            [
+              "game-activity-toggle" # Useful for private work
+              "no-blocked-messages"
+              #"native-titlebar"
+              "message-logger"
+              "silent-typing"
+              "fake-mute"
+              "fakenitro"
+              "read-all"
+            ]
+            (_: {
+              enable = true;
+            });
       };
     };
-  };
 }
