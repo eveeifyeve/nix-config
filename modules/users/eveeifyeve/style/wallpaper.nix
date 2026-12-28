@@ -1,7 +1,7 @@
 { inputs, ... }:
 {
   flake-file.inputs.catppuccin-wallpapers = {
-    url = "github:zhichaoh/catppuccin-wallpapers";
+    url = "github:teowelton/wallpapers";
     flake = false;
   };
 

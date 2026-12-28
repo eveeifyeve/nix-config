@@ -137,16 +137,16 @@
     "catppuccin-wallpapers": {
       "flake": false,
       "locked": {
-        "lastModified": 1661293434,
-        "narHash": "sha256-h+cFlTXvUVJPRMpk32jYVDDhHu1daWSezFcvhJqDpmU=",
-        "owner": "zhichaoh",
-        "repo": "catppuccin-wallpapers",
-        "rev": "1023077979591cdeca76aae94e0359da1707a60e",
+        "lastModified": 1771538086,
+        "narHash": "sha256-yzDe0gwvRA2rUFFl4+Zs/iZnoQjf8BotmyRacgNPFQ4=",
+        "owner": "teowelton",
+        "repo": "wallpapers",
+        "rev": "202dc99b6a6d85759e8dd52e7e2a0edacecdba21",
         "type": "github"
       },
       "original": {
-        "owner": "zhichaoh",
-        "repo": "catppuccin-wallpapers",
+        "owner": "teowelton",
+        "repo": "wallpapers",
         "type": "github"
       }
     },

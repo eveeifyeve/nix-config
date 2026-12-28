@@ -13,7 +13,7 @@
       flake = false;
     };
     catppuccin-wallpapers = {
-      url = "github:zhichaoh/catppuccin-wallpapers";
+      url = "github:teowelton/wallpapers";
       flake = false;
     };
     caveman = {
