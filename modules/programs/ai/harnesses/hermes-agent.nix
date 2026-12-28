@@ -76,7 +76,7 @@
           ];
         });
     in
-    {
+    lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
       imports = [ inputs.hermes-agent.homeManagerModules.default ];
 
       programs.hermes-agent = {
