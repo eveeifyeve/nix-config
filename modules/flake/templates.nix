@@ -5,27 +5,27 @@ in
   flake.templates = {
     # Dev environment Templates
     node = {
-      path = "${devEnvTemplates}/node";
+      path = devEnvTemplates + "/node";
       description = "Node template";
     };
 
     python = {
-      path = "${devEnvTemplates}/python";
+      path = devEnvTemplates + "/python";
       description = "Python template";
     };
 
     rust = {
-      path = "${devEnvTemplates}/rust";
+      path = devEnvTemplates + "/rust";
       description = "Rust template";
     };
 
     zig = {
-      path = "${devEnvTemplates}/zig";
+      path = devEnvTemplates + "/zig";
       description = "Zig template";
     };
 
     java = {
-      path = "${devEnvTemplates}/java";
+      path = devEnvTemplates + "/java";
       description = "Java Template";
     };
 
