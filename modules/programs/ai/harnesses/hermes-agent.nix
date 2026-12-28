@@ -76,17 +76,19 @@
           ];
         });
     in
-    lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+    {
       imports = [ inputs.hermes-agent.homeManagerModules.default ];
 
-      programs.hermes-agent = {
-        # Desktop application instead of the CLI/TUI.
-        enable = false;
-        desktop.enable = true;
-      };
+      config = lib.mkIf (!pkgs.stdenv.hostPlatform.isDarwin) {
+        programs.hermes-agent = {
+          # Desktop application instead of the CLI/TUI.
+          enable = false;
+          desktop.enable = true;
+        };
 
-      services.hermes-agent.package = lib.mkIf (
-        pkgs.stdenv.hostPlatform.system == "aarch64-darwin"
-      ) customPackage;
+        services.hermes-agent.package = lib.mkIf (
+          pkgs.stdenv.hostPlatform.system == "aarch64-darwin"
+        ) customPackage;
+      };
     };
 }

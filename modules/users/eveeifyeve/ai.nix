@@ -96,114 +96,118 @@
         cp -r ${phoneHarnessSrc}/integrations/hermes/. $out/
       '';
     in
-    {
-      sops.secrets.opencode-go-apikey-eveeifyeve.sopsFile = ./secrets/opencode-go-apikey;
-      sops.secrets.hermes-ntfy-env-eveeifyeve.sopsFile = ./secrets/hermes-ntfy-env;
+    lib.mkMerge [
+      {
+        sops.secrets.opencode-go-apikey-eveeifyeve.sopsFile = ./secrets/opencode-go-apikey;
 
-      home.file.".omp/agent/models.yml".source = (pkgs.formats.yaml { }).generate "models.yml" {
-        providers.opencode-go.apiKey = "!cat ${hmArgs.config.sops.secrets.opencode-go-apikey-eveeifyeve.path}";
-      };
-
-      programs.omp.settings = {
-        theme.dark = "dark-catppuccin"; # TODO: switch to stylix once added a pr.
-        computer.enable = true;
-        github.enable = true;
-        modelRoles = {
-          # Primary interactive coding, multi-file debugging, and planning (Pareto-optimal default)
-          default = "opencode-go/deepseek-v4.1-flash:high";
-          plan = "opencode-go/deepseek-v4.1-flash:high";
-
-          # Subagents and routine/mechanical/lightweight tasks (high throughput, compact reasoning)
-          task = "opencode-go/deepseek-v4.1-flash:low";
-          smol = "opencode-go/deepseek-v4.1-flash:low";
-          tiny = "opencode-go/deepseek-v4.1-flash:low";
-          commit = "opencode-go/deepseek-v4.1-flash:low";
-
-          # Hard, short-context escalations (algorithms, concurrency/type bugs, advisor/slow checks)
-          slow = "opencode-go/deepseek-v4.1-flash:max";
-          advisor = "opencode-go/deepseek-v4.1-flash:max";
+        home.file.".omp/agent/models.yml".source = (pkgs.formats.yaml { }).generate "models.yml" {
+          providers.opencode-go.apiKey = "!cat ${hmArgs.config.sops.secrets.opencode-go-apikey-eveeifyeve.path}";
         };
-      };
 
-      # Hermes: OpenCode Go provider for the desktop app, plus the phone
-      # (iPhone Mirroring), GitHub (gh) and Herdr-desktop (hc/herdr-app)
-      # tools, and the ntfy gateway for inbound messages. The gateway
-      # service runs the ntfy platform and the cron ticker; the desktop
-      # app spawns its own backend against the same managed config.
-      services.hermes-agent = {
-        enable = true;
-        gateway.enable = true;
-        extraPackages = [
-          pkgs.gh
-          pkgs.herdr-desktop
-          pkgs.herdr-core
-        ];
-        extraPlugins = [ phoneHarnessPlugin ];
-        extraPythonPackages = [ phoneHarness ];
-        settings = {
-          model = {
-            provider = "opencode-go";
-            default = "deepseek-v4.1-flash";
+        programs.omp.settings = {
+          theme.dark = "dark-catppuccin"; # TODO: switch to stylix once added a pr.
+          computer.enable = true;
+          github.enable = true;
+          modelRoles = {
+            # Primary interactive coding, multi-file debugging, and planning (Pareto-optimal default)
+            default = "opencode-go/deepseek-v4.1-flash:high";
+            plan = "opencode-go/deepseek-v4.1-flash:high";
+
+            # Subagents and routine/mechanical/lightweight tasks (high throughput, compact reasoning)
+            task = "opencode-go/deepseek-v4.1-flash:low";
+            smol = "opencode-go/deepseek-v4.1-flash:low";
+            tiny = "opencode-go/deepseek-v4.1-flash:low";
+            commit = "opencode-go/deepseek-v4.1-flash:low";
+
+            # Hard, short-context escalations (algorithms, concurrency/type bugs, advisor/slow checks)
+            slow = "opencode-go/deepseek-v4.1-flash:max";
+            advisor = "opencode-go/deepseek-v4.1-flash:max";
           };
+        };
+      }
+      (lib.mkIf (!pkgs.stdenv.hostPlatform.isDarwin) {
+        sops.secrets.hermes-ntfy-env-eveeifyeve.sopsFile = ./secrets/hermes-ntfy-env;
 
-          # 2. Default Reasoning Effort (Pareto-optimal default for interactive coding & planning)
-          agent = {
-            reasoning_effort = "high";
-          };
+        # Hermes: OpenCode Go provider for the desktop app, plus the phone
+        # (iPhone Mirroring), GitHub (gh) and Herdr-desktop (hc/herdr-app)
+        # tools, and the ntfy gateway for inbound messages. The gateway
+        # service runs the ntfy platform and the cron ticker; the desktop
+        # app spawns its own backend against the same managed config.
+        services.hermes-agent = {
+          enable = true;
+          gateway.enable = true;
+          extraPackages = [
+            pkgs.gh
+            pkgs.herdr-desktop
+            pkgs.herdr-core
+          ];
+          extraPlugins = [ phoneHarnessPlugin ];
+          extraPythonPackages = [ phoneHarness ];
+          settings = {
+            model = {
+              provider = "opencode-go";
+              default = "deepseek-v4.1-flash";
+            };
 
-          # 3. Subagents (delegate_task) — kept on low for parallel efficiency & lean context
-          delegation = {
-            provider = "opencode-go";
-            model = "deepseek-v4.1-flash";
-            reasoning_effort = "low";
-          };
+            # 2. Default Reasoning Effort (Pareto-optimal default for interactive coding & planning)
+            agent = {
+              reasoning_effort = "high";
+            };
 
-          # 4. Auxiliary Background Tasks — pinned to opencode-go to protect the shared quota pool
-          auxiliary = {
-            compression = {
+            # 3. Subagents (delegate_task) — kept on low for parallel efficiency & lean context
+            delegation = {
               provider = "opencode-go";
               model = "deepseek-v4.1-flash";
               reasoning_effort = "low";
             };
-            title_generation = {
-              provider = "opencode-go";
-              model = "deepseek-v4.1-flash";
-              reasoning_effort = "none";
-            };
-            approval = {
-              provider = "opencode-go";
-              model = "deepseek-v4.1-flash";
-              reasoning_effort = "none";
-            };
-          };
 
-          # 5. Context Compression — triggers early to stay clear of the ~150k token Go relay limit
-          compression = {
-            enabled = true;
-            threshold = 0.50;
-            threshold_tokens = 110000;
-            tail_mode = "lean";
-          };
+            # 4. Auxiliary Background Tasks — pinned to opencode-go to protect the shared quota pool
+            auxiliary = {
+              compression = {
+                provider = "opencode-go";
+                model = "deepseek-v4.1-flash";
+                reasoning_effort = "low";
+              };
+              title_generation = {
+                provider = "opencode-go";
+                model = "deepseek-v4.1-flash";
+                reasoning_effort = "none";
+              };
+              approval = {
+                provider = "opencode-go";
+                model = "deepseek-v4.1-flash";
+                reasoning_effort = "none";
+              };
+            };
 
-          # Bundled ntfy platform plugin: subscribes to NTFY_TOPIC (see the
-          # hermes-ntfy-env template below). No other messaging platform.
-          platforms.ntfy.enabled = true;
-          # Approvals stay on: classifier_auto_run defaults to false.
-          plugins.enabled = [ "phone-harness" ];
+            # 5. Context Compression — triggers early to stay clear of the ~150k token Go relay limit
+            compression = {
+              enabled = true;
+              threshold = 0.50;
+              threshold_tokens = 110000;
+              tail_mode = "lean";
+            };
+
+            # Bundled ntfy platform plugin: subscribes to NTFY_TOPIC (see the
+            # hermes-ntfy-env template below). No other messaging platform.
+            platforms.ntfy.enabled = true;
+            # Approvals stay on: classifier_auto_run defaults to false.
+            plugins.enabled = [ "phone-harness" ];
+          };
+          environmentFiles = [
+            hmArgs.config.sops.templates."hermes-opencode-go-env".path
+            hmArgs.config.sops.templates."hermes-ntfy-env".path
+          ];
         };
-        environmentFiles = [
-          hmArgs.config.sops.templates."hermes-opencode-go-env".path
-          hmArgs.config.sops.templates."hermes-ntfy-env".path
-        ];
-      };
 
-      sops.templates."hermes-opencode-go-env".content = ''
-        OPENCODE_GO_API_KEY=${hmArgs.config.sops.placeholder."opencode-go-apikey-eveeifyeve"}
-      '';
+        sops.templates."hermes-opencode-go-env".content = ''
+          OPENCODE_GO_API_KEY=${hmArgs.config.sops.placeholder."opencode-go-apikey-eveeifyeve"}
+        '';
 
-      # Whole-file secret: NTFY_TOPIC=... + NTFY_SERVER_URL=https://ntfy.sh.
-      sops.templates."hermes-ntfy-env".content = ''
-        ${hmArgs.config.sops.placeholder."hermes-ntfy-env-eveeifyeve"}
-      '';
-    };
+        # Whole-file secret: NTFY_TOPIC=... + NTFY_SERVER_URL=https://ntfy.sh.
+        sops.templates."hermes-ntfy-env".content = ''
+          ${hmArgs.config.sops.placeholder."hermes-ntfy-env-eveeifyeve"}
+        '';
+      })
+    ];
 }
