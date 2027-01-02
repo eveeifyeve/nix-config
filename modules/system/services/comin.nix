@@ -1,33 +1,33 @@
-{ inputs, lib, ... }:
+{ inputs, ... }:
 let
-  polyModule = pkgs: {
-    enable = true;
-    desktop.enable = lib.mkIf pkgs.stdenv.hostPlatform.isLinux true;
-    remotes = [
-      {
-        name = "origin";
-        url = "https://github.com/eveeifeyve/Nix-Config.git";
-        branches = {
-          testing.name = "";
-        };
-      }
-    ];
-  };
+  remotes = [
+    {
+      name = "origin";
+      url = "https://github.com/eveeifeyve/Nix-Config.git";
+      branches = {
+        testing.name = "";
+      };
+    }
+  ];
 in
 {
   flake-file.inputs.comin.url = "github:nlewo/comin";
+  nixpkgs.overlays = [ inputs.comin.overlays.default ];
 
-  nixos.modules.nixos =
-    { pkgs, ... }:
-    {
-      imports = [ inputs.comin.nixosModules.comin ];
-      services.comin = polyModule pkgs;
+  nixos.modules.nixos = {
+    imports = [ inputs.comin.nixosModules.comin ];
+    services.comin = {
+      enable = true;
+      desktop.enable = true;
+      inherit remotes;
     };
+  };
 
-  darwin.modules.base =
-    { pkgs, ... }:
-    {
-      imports = [ inputs.comin.darwinModules.comin ];
-      services.comin = polyModule pkgs;
+  darwin.modules.base = {
+    imports = [ inputs.comin.darwinModules.comin ];
+    services.comin = {
+      enable = true;
+      inherit remotes;
     };
+  };
 }
